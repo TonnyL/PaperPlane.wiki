@@ -1,3 +1,21 @@
+本文章为[如何用一周时间开发一款Android APP并在Google Play上线的合集 - 上](http://www.jianshu.com/p/b08e3ef22bce)，如需查看其它文章，请点击下面的链接:
+
+[如何用一周时间开发一款Android APP并在Google Play上线的合集 - 下](http://www.jianshu.com/p/72a776d524ec)
+
+[如何用一周时间开发一款Android APP并在Google Play上线 - Day 1](http://www.jianshu.com/p/39effd12a7d8)
+
+[如何用一周时间开发一款Android APP并在Google Play上线 - Day 2](http://www.jianshu.com/p/1463e99b05c4)
+
+[如何用一周时间开发一款Android APP并在Google Play上线 - Day 3](http://www.jianshu.com/p/f442b6d3c56a)
+
+[如何用一周时间开发一款Android APP并在Google Play上线 - Day 4](http://www.jianshu.com/p/d50844dfba1c)
+
+[如何用一周时间开发一款Android APP并在Google Play上线 - Day 5]()
+
+[如何用一周时间开发一款Android APP并在Google Play上线 - Day 6]()
+
+[如何用一周时间开发一款Android APP并在Google Play上线 - Day 7]()
+
 目标：实现[纸飞机](https://github.com/marktony/PaperPlane)App - 采用MVP架构，集合了知乎日报、果壳精选和豆瓣一刻的综合性阅读客户端。效果图如下所示：
 
 ![PaperPlane](http://upload-images.jianshu.io/upload_images/2440049-75f9c938a87c3c46.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
@@ -22,6 +40,7 @@
 	- 显示数据
 	- 设置与关于
 + 第六天，高级功能
+	- 文章收藏
 	- 夜间模式
 	- 版本适配
 + 第七天，发布与开源
@@ -235,6 +254,8 @@ compile 'com.android.volley:volley:1.0.0'
 
 1. 首先创建最基本的BaseView和BasePresenter,他们分别是所有View和Presenter的基类。
 
+	[Baseview.java](https://github.com/marktony/PaperPlane/blob/master/app/src/main/java/com/marktony/zhihudaily/BaseView.java)
+
 	```java
 	public interface BaseView<T> {
 		// 为View设置Presenter
@@ -243,6 +264,8 @@ compile 'com.android.volley:volley:1.0.0'
 	    void initViews(View view);
 	}
 	```
+	
+	[BasePresenter.java](https://github.com/marktony/PaperPlane/blob/master/app/src/main/java/com/marktony/zhihudaily/BasePresenter.java)
 
 	```java
 	public interface BasePresenter {
@@ -252,6 +275,8 @@ compile 'com.android.volley:volley:1.0.0'
 	```
 
 1. 然后创建一个契约类，用于同一管理View和Presenter。这里以知乎日报的部分为例(如果没有特别说明，后面的代码均以知乎日报的部分为例，果壳精选与豆瓣一刻的代码类似，详细代码可以在GitHub的repo中找到)。
+
+	[ZhihuDailyContract.java](https://github.com/marktony/PaperPlane/blob/master/app/src/main/java/com/marktony/zhihudaily/homepage/ZhihuDailyContract.java)
 
 	```java
 	public interface ZhihuDailyContract {
@@ -290,22 +315,24 @@ compile 'com.android.volley:volley:1.0.0'
 
 1. 在上面已经分好的子包中，创建相应的子类View和Presenter。
 	
+	[ZhihuDailyFragment.java](https://github.com/marktony/PaperPlane/blob/master/app/src/main/java/com/marktony/zhihudaily/homepage/ZhihuDailyFragment.java)
+		
 	```java
 	public class ZhihuDailyFragment extends Fragment
-        implements ZhihuDailyContract.View {
-        
-        public ZhihuDailyFragment() {}
-
+	    implements ZhihuDailyContract.View {
+	    
+	    public ZhihuDailyFragment() {}
+		
 	    public static ZhihuDailyFragment newInstance() {
 	        return new ZhihuDailyFragment();
 	    }
-
-        
-        public void onCreate(Bundle savedInstanceState) {
-        	super.onCreate(savedInstanceState);
-    	}
-    	
-    	@Nullable
+		
+	    
+	    public void onCreate(Bundle savedInstanceState) {
+	    	super.onCreate(savedInstanceState);
+		}
+		
+		@Nullable
 	    @Override
 	    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 	        return null;
@@ -318,83 +345,88 @@ compile 'com.android.volley:volley:1.0.0'
 	    
 	    @Override
 	    public void initViews(View view) {
-	
+		
 	    }
 	    
 		@Override
 	    public void showError() {
 	       
 	    }
-
+		
 	    @Override
 	    public void showLoading() {
 	       
 	    }
-
+		
 	    @Override
 	    public void stopLoading() {
 	        
 	    }
-
+		
 	    @Override
 	    public void showResults(ArrayList<ZhihuDailyNews.Question> list) {
-	
+		
 	    }
-
+		
 	    @Override
 	    public void showPickDialog() {
-	
+		
 	    }
 		
 	}
 	```
 	
+	
+	[ZhihuDailyPresenter.java](https://github.com/marktony/PaperPlane/blob/master/app/src/main/java/com/marktony/zhihudaily/homepage/ZhihuDailyPresenter.java)
+		
 	```java
 	public class ZhihuDailyPresenter implements ZhihuDailyContract.Presenter {
-		
+			
 		public ZhihuDailyPresenter(Context context, ZhihuDailyContract.View view) {
-
-    	}
-    	
-    	@Override
-	    public void loadPosts(long date, final boolean clearing) {
 	
+		}
+		
+		@Override
+	    public void loadPosts(long date, final boolean clearing) {
+		
 	    }
 	    
 	    @Override
 	    public void refresh() {
 	        
 	    }
-
+	
 	    @Override
 	    public void loadMore(long date) {
 	       
 	    }
-
+	
 	    @Override
 	    public void startReading(int position) {
-	
+		
 	    }
-
+	
 	    @Override
 	    public void feelLucky() {
 	       
 	    }
-
+	
 	    @Override
 	    public void start() {
 	       
 	    }
-    		
+			
 	}
 	```
 
-	然后完成果壳精选页面，豆瓣一刻页面，就可以进行下面的工作了。
+	然后完成果壳精选页面，豆瓣一刻的内容，就可以进行下面的工作了。
 
 1. 创建VolleySingleton，即Volley的单例。这样，整个应用就可以只维护一个请求队列，加入新的网络请求也会更加的方便。
 
+	[VolleySingleton.java](https://github.com/marktony/PaperPlane/blob/master/app/src/main/java/com/marktony/zhihudaily/app/VolleySingleton.java)
+
 	```java
-	public class VolleySingleton {
+		public class VolleySingleton {
 	
 	    private static VolleySingleton volleySingleton;
 	    private RequestQueue requestQueue;
@@ -423,6 +455,8 @@ compile 'com.android.volley:volley:1.0.0'
 
 1. 然后是Model层的实现。使用了Gson之后，对JSON的转换更加方便了，所以，我们只需要返回类型为String即可。
 
+	[OnStringListener.java](https://github.com/marktony/PaperPlane/blob/master/app/src/main/java/com/marktony/zhihudaily/interfaze/OnStringListener.java)
+
 	```java
 	public interface OnStringListener {
 	    /**
@@ -441,6 +475,8 @@ compile 'com.android.volley:volley:1.0.0'
 	定义了两个方法，分别为请求成功时和请求失败时的回调。
 	
 	然后定义一个StringModel的实现类–StringModelImpl。
+
+	[StringModelImpl.java](https://github.com/marktony/PaperPlane/blob/master/app/src/main/java/com/marktony/zhihudaily/bean/StringModelImpl.java)
 
 	```java
 	public class StringModelImpl {
@@ -471,6 +507,8 @@ compile 'com.android.volley:volley:1.0.0'
 
 	创建`Api.java`文件，用于存储app所用到的所有API。
 
+	[Api.java](https://github.com/marktony/PaperPlane/blob/master/app/src/main/java/com/marktony/zhihudaily/util/Api.java)
+
 	```java
 	public class Api {
 	
@@ -500,6 +538,8 @@ compile 'com.android.volley:volley:1.0.0'
 	```
 	
 	创建`NetworkState.java`文件，判断当前的网络状态，是否有网络连接，WiFi或者是移动数据。
+	
+	[NetworkState.java](https://github.com/marktony/PaperPlane/blob/master/app/src/main/java/com/marktony/zhihudaily/util/NetworkState.java)
 	
 	```java
 	public class NetworkState {
@@ -547,6 +587,8 @@ compile 'com.android.volley:volley:1.0.0'
 	```
 	
 	创建`DateFormatter .java`文件，方便将`long`类型的日期转换为`String`类型。
+	
+	[DateFormatter.java](https://github.com/marktony/PaperPlane/blob/master/app/src/main/java/com/marktony/zhihudaily/util/DateFormatter.java)
 	
 	```java
 	public class DateFormatter {
@@ -1724,3 +1766,860 @@ protected void onDestroy() {
 ```
 
 到这里，今天的内容就算结束了，内容是一周之中最多的一天，可能比前几天的总和还要多，可能需要你加班才能完全完成，之前Activity, Presenter, Fragment中各还有一部分内容没有完成，需要你自行补充完成。不过，看到自己的App正确的跑了起来，有木有很兴奋呢？休息休息，准备明天的工作吧。
+
+### Day 5
+今天的内容是显示消息详情内容。因为我们的消息内容实际上有三种类型，这里就不再重复。怎么区分呢？我的方法是定义了一个枚举类型:
+
+[BeanType.java](https://github.com/marktony/PaperPlane/blob/master/app/src/main/java/com/marktony/zhihudaily/bean/BeanType.java)
+
+```java
+public enum BeanType {
+
+    TYPE_ZHIHU,TYPE_GUOKR,TYPE_DOUBAN;
+
+}
+```
+
+这样，我们就能根据不同的消息类型，获取和加载不同的消息详情内容了。
+
+[ZhihuDailyPresenter.java](https://github.com/marktony/PaperPlane/blob/master/app/src/main/java/com/marktony/zhihudaily/homepage/ZhihuDailyPresenter.java)
+
+```java
+@Override
+public void startReading(int position) {
+
+    context.startActivity(new Intent(context, DetailActivity.class)
+            .putExtra("type", BeanType.TYPE_ZHIHU)
+            .putExtra("id", list.get(position).getId())
+            .putExtra("title", list.get(position).getTitle())
+            .putExtra("coverUrl", list.get(position).getImages().get(0)));
+
+}
+```
+
+
+
+#### Day 5,界面编写
+从知乎给我们的详情内容为HTML格式来看，用WebView作为显示控件最合适不过了(实际上果壳和豆瓣的详情页内容要么是返回了HTML格式，要么是直接给出了详情页的网页地址，做简单处理即可，可以实现复用)。
+
+先看布局文件代码：
+
+[universal_read_layout.xml](https://github.com/marktony/PaperPlane/blob/master/app/src/main/res/layout/universal_read_layout.xml)
+
+```
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.design.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:id="@+id/coordinatorLayout">
+
+    <android.support.design.widget.AppBarLayout
+        android:id="@+id/app_bar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/app_bar_height"
+        android:fitsSystemWindows="true"
+        android:theme="@style/AppTheme.AppBarOverlay">
+
+        <android.support.design.widget.CollapsingToolbarLayout
+            android:id="@+id/toolbar_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fitsSystemWindows="true"
+            app:contentScrim="@color/colorPrimary"
+            app:layout_scrollFlags="scroll|enterAlwaysCollapsed|enterAlways">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:id="@+id/image_view"
+                android:fitsSystemWindows="true"
+                android:scaleType="centerCrop"
+                android:scrollbarStyle="insideInset"
+                android:scrollbarAlwaysDrawVerticalTrack="true" />
+
+            <android.support.v7.widget.Toolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                app:layout_collapseMode="pin"
+                app:popupTheme="@style/AppTheme.PopupOverlay"
+                app:background="@color/colorPrimary"/>
+
+        </android.support.design.widget.CollapsingToolbarLayout>
+
+    </android.support.design.widget.AppBarLayout>
+
+    <android.support.v4.widget.SwipeRefreshLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        android:id="@+id/refreshLayout">
+
+        <android.support.v4.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:id="@+id/scrollView"
+            android:scrollbars="vertical"
+            android:scrollbarFadeDuration="1"
+            android:fadeScrollbars="true">
+
+            <WebView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:id="@+id/web_view" />
+
+        </android.support.v4.widget.NestedScrollView>
+
+    </android.support.v4.widget.SwipeRefreshLayout>
+
+</android.support.design.widget.CoordinatorLayout>
+```
+
+将`ImageView`嵌入Toolbar中，然后搭配`CollapsingToolbarLayout`可收缩的ToolbarLayout，实现收缩和展开效果。`SwipeRefreshLayout`仍然用于显示加载状态和刷新。然后就齐活了。
+
+接着是Activity。
+
+[DetailActivity.java](https://github.com/marktony/PaperPlane/blob/master/app/src/main/java/com/marktony/zhihudaily/detail/DetailActivity.java)
+
+```java
+public class DetailActivity extends AppCompatActivity {
+
+    private DetailFragment fragment;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.frame);
+
+        if (savedInstanceState != null) {
+            fragment = (DetailFragment) getSupportFragmentManager().getFragment(savedInstanceState,"detailFragment");
+        } else {
+            fragment = new DetailFragment();
+            getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.container, fragment)
+                    .commit();
+        }
+
+        Intent intent = getIntent();
+
+        DetailPresenter presenter = new DetailPresenter(DetailActivity.this, fragment);
+
+        presenter.setType((BeanType) intent.getSerializableExtra("type"));
+        presenter.setId(intent.getIntExtra("id", 0));
+        presenter.setTitle(intent.getStringExtra("title"));
+        presenter.setCoverUrl(intent.getStringExtra("coverUrl"));
+
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (fragment.isAdded()) {
+            getSupportFragmentManager().putFragment(outState, "detailFragment", fragment);
+        }
+    }
+}
+```
+
+内容与首页类似，相信你能理解，也是通过Activity + Fragment搭配的方式进行的。那么，View层也就是Fragment需要完成那些功能呢？我们可以直接在契约类中定义好。
+
+[DetailContract.java](https://github.com/marktony/PaperPlane/blob/master/app/src/main/java/com/marktony/zhihudaily/detail/DetailContract.java)
+
+```java
+public class DetailContract {
+
+    interface View extends BaseView<Presenter> {
+
+		// 显示正在加载
+        void showLoading();
+		// 停止加载
+        void stopLoading();
+		// 显示加载错误
+        void showLoadingError();
+		// 显示分享时错误
+        void showSharingError();
+		// 正确获取数据后显示内容
+        void showResult(String result);
+		// 对于body字段的消息，直接接在url的内容
+        void showResultWithoutBody(String url);
+		// 设置顶部大图
+        void showCover(String url);
+		// 设置标题
+        void setTitle(String title);
+		// 设置是否显示图片
+        void setImageMode(boolean showImage);
+		// 用户选择在浏览器中打开时，如果没有安装浏览器，显示没有找到浏览器错误
+        void showBrowserNotFoundError();
+		// 显示已复制文字内容
+        void showTextCopied();
+		// 显示文字复制失败
+        void showCopyTextError();
+		// 显示已添加至收藏夹
+        void showAddedToBookmarks();
+		// 显示已从收藏夹中移除
+        void showDeletedFromBookmarks();
+
+    }
+    
+    interface Presenter extends BasePresenter{
+
+		// 在浏览器中打开
+        void openInBrowser();
+		// 作为文字分享
+        void shareAsText();
+		// 打开文章中的链接
+        void openUrl(WebView webView, String url);
+		// 复制文字内容
+        void copyText();
+		// 复制文章链接
+        void copyLink();
+		// 添加至收藏夹或者从收藏夹中删除
+        void addToOrDeleteFromBookmarks();
+		// 查询是否已经被收藏了
+        boolean queryIfIsBookmarked();
+		// 请求数据
+        void requestData();
+
+    }
+    
+}
+```
+
+[DetailFragment.java](https://github.com/marktony/PaperPlane/blob/master/app/src/main/java/com/marktony/zhihudaily/detail/DetailFragment.java)
+
+```java
+public class DetailFragment extends Fragment
+        implements DetailContract.View {
+        
+    public DetailFragment() {}
+
+
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+    }
+
+    @Nullable
+    @Override
+    public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        View view = inflater.inflate(R.layout.universal_read_layout, container, false);
+
+        initViews(view);
+
+        setHasOptionsMenu(true);
+
+        return view;
+    }
+
+    @Override
+    public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
+        inflater.inflate(R.menu.menu_more, menu);
+        super.onCreateOptionsMenu(menu, inflater);
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+        if (id == android.R.id.home) {
+            getActivity().onBackPressed();
+        } else if (id == R.id.action_more) {
+
+        }
+        return true;
+    }
+
+    @Override
+    public void showLoading() {
+        
+    }
+
+    @Override
+    public void stopLoading() {
+        
+    }
+
+    @Override
+    public void showLoadingError() {
+        
+    }
+
+    @Override
+    public void showSharingError() {
+        
+    }
+
+    @Override
+    public void showResult(String result) {
+        
+    }
+
+    @Override
+    public void showResultWithoutBody(String url) {
+        
+    }
+
+    @Override
+    public void showCover(String url) {
+        
+    }
+
+    @Override
+    public void setTitle(String title) {
+		
+    }
+
+    @Override
+    public void setImageMode(boolean showImage) {
+
+    }
+
+    @Override
+    public void showBrowserNotFoundError() {
+
+    }
+
+    @Override
+    public void showTextCopied() {
+
+    }
+
+    @Override
+    public void showCopyTextError() {
+
+    }
+
+    @Override
+    public void showAddedToBookmarks() {
+
+    }
+
+    @Override
+    public void showDeletedFromBookmarks() {
+
+    }
+
+    @Override
+    public void setPresenter(DetailContract.Presenter presenter) {
+
+    }
+
+    @Override
+    public void initViews(View view) {
+
+    }
+
+    // to change the title's font size of toolbar layout
+    private void setCollapsingToolbarLayoutTitle(String title) {
+
+    }
+
+}
+
+```
+
+#### Day 5,实体类
+布局文件完成了，现在开始写实体类。方法和昨天写列表项实体类一样，可以手动编写，也可以用插件直接生成。直接放代码。
+
+JSON格式数据:
+
+```json
+{
+  "body": "HTML格式内容",
+  "image_source": "《那些年，我们一起追的女孩》",
+  "title": "瞎扯 · 如何正确地吐槽",
+  "image": "http://pic1.zhimg.com/13ee386166c53553ea6997d821609e0c.jpg",
+  "share_url": "http://daily.zhihu.com/story/9195072",
+  "js": [],
+  "ga_prefix": "020706",
+  "section": {
+    "thumbnail": "http://pic2.zhimg.com/1dc9cf1556c7b0b1527c18476698c5cd.jpg",
+    "id": 2,
+    "name": "瞎扯"
+  },
+  "images": [
+    "http://pic2.zhimg.com/1dc9cf1556c7b0b1527c18476698c5cd.jpg"
+  ],
+  "type": 0,
+  "id": 9195072,
+  "css": [
+    "http://news-at.zhihu.com/css/news_qa.auto.css?v=4b3e3"
+  ]
+}
+```
+
+对应的实体类：
+[ZhihuDailyStory.java](https://github.com/marktony/PaperPlane/blob/master/app/src/main/java/com/marktony/zhihudaily/bean/ZhihuDailyStory.java)
+
+```java
+public class ZhihuDailyStory {
+
+    private String body;
+    private String image_source;
+    private String title;
+    private String image;
+    private String share_url;
+    private ArrayList<String> js;
+    private String ga_prefix;
+    private ArrayList<String> images;
+    private int type;
+    private int id;
+    private ArrayList<String> css;
+
+    public String getBody() {
+        return body;
+    }
+
+    public void setBody(String body) {
+        this.body = body;
+    }
+
+    public String getImage_source() {
+        return image_source;
+    }
+
+    public void setImage_source(String image_source) {
+        this.image_source = image_source;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getImage() {
+        return image;
+    }
+
+    public void setImage(String image) {
+        this.image = image;
+    }
+
+    public String getShare_url() {
+        return share_url;
+    }
+
+    public void setShare_url(String share_url) {
+        this.share_url = share_url;
+    }
+
+    public ArrayList<String> getJs() {
+        return js;
+    }
+
+    public void setJs(ArrayList<String> js) {
+        this.js = js;
+    }
+
+    public String getGa_prefix() {
+        return ga_prefix;
+    }
+
+    public void setGa_prefix(String ga_prefix) {
+        this.ga_prefix = ga_prefix;
+    }
+
+    public ArrayList<String> getImages() {
+        return images;
+    }
+
+    public void setImages(ArrayList<String> images) {
+        this.images = images;
+    }
+
+    public int getType() {
+        return type;
+    }
+
+    public void setType(int type) {
+        this.type = type;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public ArrayList<String> getCss() {
+        return css;
+    }
+
+    public void setCss(ArrayList<String> css) {
+        this.css = css;
+    }
+
+}
+```
+
+#### Day 5,显示数据
+嘻嘻，首先当然是获取数据了☺️，需要考虑网络连接的情况，如果网络通畅，则直接从网络中获取，否则去数据库中获取。
+
+[DetailPresenter.java](https://github.com/marktony/PaperPlane/blob/master/app/src/main/java/com/marktony/zhihudaily/detail/DetailPresenter.java)
+
+```java
+if (NetworkState.networkConnected(context)) {
+    model.load(Api.ZHIHU_NEWS + id, new OnStringListener() {
+        @Override
+        public void onSuccess(String result) {
+            {
+                Gson gson = new Gson();
+                try {
+                    zhihuDailyStory = gson.fromJson(result, ZhihuDailyStory.class);
+                    if (zhihuDailyStory.getBody() == null) {
+                        view.showResultWithoutBody(zhihuDailyStory.getShare_url());
+                    } else {
+                        view.showResult(convertZhihuContent(zhihuDailyStory.getBody()));
+                    }
+                } catch (JsonSyntaxException e) {
+                    view.showLoadingError();
+                }
+                view.stopLoading();
+            }
+        }
+
+        @Override
+        public void onError(VolleyError error) {
+            view.stopLoading();
+            view.showLoadingError();
+        }
+    });
+} else {
+    Cursor cursor = dbHelper.getReadableDatabase()
+            .query("Zhihu", null, null, null, null, null, null);
+    if (cursor.moveToFirst()) {
+        do {
+            if (cursor.getInt(cursor.getColumnIndex("zhihu_id")) == id) {
+                String content = cursor.getString(cursor.getColumnIndex("zhihu_content"));
+                try {
+                    zhihuDailyStory = gson.fromJson(content, ZhihuDailyStory.class);
+                } catch (JsonSyntaxException e) {
+                    view.showResult(content);
+                }
+                view.showResult(convertZhihuContent(zhihuDailyStory.getBody()));
+            }
+        } while (cursor.moveToNext());
+    }
+    cursor.close();
+}
+
+private String convertZhihuContent(String preResult) {
+
+    preResult = preResult.replace("<div class=\"img-place-holder\">", "");
+    preResult = preResult.replace("<div class=\"headline\">", "");
+
+    // 在api中，css的地址是以一个数组的形式给出，这里需要设置
+    // api中还有js的部分，这里不再解析js
+    // 不再选择加载网络css，而是加载本地assets文件夹中的css
+    String css = "<link rel=\"stylesheet\" href=\"file:///android_asset/zhihu_daily.css\" type=\"text/css\">";
+
+    String theme = "<body className=\"\" onload=\"onLoaded()\">";
+
+    return new StringBuilder()
+            .append("<!DOCTYPE html>\n")
+            .append("<html lang=\"en\" xmlns=\"http://www.w3.org/1999/xhtml\">\n")
+            .append("<head>\n")
+            .append("\t<meta charset=\"utf-8\" />")
+            .append(css)
+            .append("\n</head>\n")
+            .append(theme)
+            .append(preResult)
+            .append("</body></html>").toString();
+}
+```
+
+对获取的数据进行一下拼接，组成一个完整的HTML页面的内容。需要注意的是CSS文件，它负责整个HTML的样式，可以在[这里](https://github.com/marktony/PaperPlane/blob/master/app/src/main/assets/zhihu_daily.css)查看整个CSS文件的内容或下载CSS文件。
+
+最后的显示就非常简单了：
+
+[DetailFragment.java](https://github.com/marktony/PaperPlane/blob/master/app/src/main/java/com/marktony/zhihudaily/detail/DetailFragment.java)
+
+```java
+@Override
+public void showResult(String result) {
+    webView.loadDataWithBaseURL("x-data://base",result,"text/html","utf-8",null);
+}
+```
+
+至此，最基本的显示详情内容的部分就已经完成了。实际上，我们还有很多的工作细微的工作没有完成，喝杯咖啡，休息一下，再回来继续吧。
+
+#### Day 5,设置与关于
+设置与关于也和首页及详情相同，采用的是Activity + Fragment搭配的形式。不过，这里的Fragment并不是我们前面所见到的`android.support.v4.app.Fragment`下的Fragment，而是`android.support.v7.preference.PreferenceFragmentCompat`。通过
+`PreferenceFragmentCompat`，我们可以很快的实现设置与关于页面。(由于二者的实现方法类似，我就以实现关于页面为例)
+
+首先，我们需要在`res`目录下新建`xml`文件夹，新建`about_preference_fragment.xml`文件，作为设置和关于页面的布局文件。
+
+[about_preference_fragment.xml](https://github.com/marktony/PaperPlane/blob/master/app/src/main/res/xml/about_preference_fragment.xml)
+
+```
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.v7.preference.PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <android.support.v7.preference.PreferenceCategory android:title="@string/app_name">
+
+        <android.support.v7.preference.Preference android:title="@string/version" />
+
+        <android.support.v7.preference.Preference android:title="@string/rate"
+            android:key="rate"
+            android:summary="@string/rate_description" />
+
+    </android.support.v7.preference.PreferenceCategory>
+
+    <android.support.v7.preference.PreferenceCategory android:title="@string/author">
+
+        <android.support.v7.preference.Preference android:title="@string/author_name"
+            android:key="author"
+            android:summary="@string/author_description"/>
+
+        <android.support.v7.preference.Preference
+            android:title="@string/follow_me_on_github"
+            android:key="follow_me_on_github"
+            android:summary="@string/github_url"/>
+
+        <android.support.v7.preference.Preference
+            android:title="@string/follow_me_on_zhihu"
+            android:key="follow_me_on_zhihu"
+            android:summary="@string/zhihu_account"/>
+
+    </android.support.v7.preference.PreferenceCategory>
+
+    <android.support.v7.preference.PreferenceCategory android:title="@string/support">
+
+        <android.support.v7.preference.Preference android:title="@string/feedback"
+            android:key="feedback"
+            android:summary="@string/feedback_description"/>
+
+        <android.support.v7.preference.Preference android:title="@string/coffee"
+            android:key="coffee"
+            android:summary="@string/coffee_description"/>
+
+        <android.support.v7.preference.Preference android:title="@string/open_source_license"
+            android:key="open_source_license" />
+
+    </android.support.v7.preference.PreferenceCategory>
+
+</android.support.v7.preference.PreferenceScreen>
+```
+
+这样，布局文件就已经完成了。接下来是和首页等类似的，分别完成`Contract`,`Activity`,`Fragment`,`Presenter`。
+
+[AboutContract.java](https://github.com/marktony/PaperPlane/blob/master/app/src/main/java/com/marktony/zhihudaily/about/AboutContract.java)
+
+```java
+public interface AboutContract {
+
+    interface View extends BaseView<Presenter>{
+
+		// 如果用户设备没有安装商店应用，提示此错误
+        void showRateError();
+		// 如果用户设备没有安装邮件应用，提示此错误
+        void showFeedbackError();
+		// 如果用户没有安装浏览器，提示此错误
+        void showBrowserNotFoundError();
+
+    }
+
+    interface Presenter extends BasePresenter {
+		// 在应用商店中评分
+        void rate();
+		// 展示开源许可页
+        void openLicense();
+		// 在GitHub上关注我
+        void followOnGithub();
+		// 在知乎上关注我
+        void followOnZhihu();
+		// 通过邮件反馈
+        void feedback();
+		// 捐赠
+        void donate();
+		// 显示小彩蛋
+        void showEasterEgg();
+
+    }
+
+}
+```
+
+[AboutPreferenceActivity.java](https://github.com/marktony/PaperPlane/blob/master/app/src/main/java/com/marktony/zhihudaily/about/AboutPreferenceActivity.java)
+
+```java
+public class AboutPreferenceActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_about);
+
+        initViews();
+
+        AboutPreferenceFragment fragment = new AboutPreferenceFragment();
+
+        getSupportFragmentManager()
+                .beginTransaction()
+                .add(R.id.about_container,fragment)
+                .commit();
+
+        new AboutPresenter(AboutPreferenceActivity.this, fragment);
+
+    }
+
+    private void initViews() {
+        setSupportActionBar((Toolbar) findViewById(R.id.toolbar));
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == android.R.id.home){
+            onBackPressed();
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+}
+```
+
+是不是有种似曾相识的感觉呢😉？
+
+[AboutPreferenceFragment.java](https://github.com/marktony/PaperPlane/blob/master/app/src/main/java/com/marktony/zhihudaily/about/AboutPreferenceFragment.java)
+
+```java
+public class AboutPreferenceFragment extends PreferenceFragmentCompat
+        implements AboutContract.View {
+
+    public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
+
+        addPreferencesFromResource(R.xml.about_preference_fragment);
+
+        initViews(getView());
+
+        findPreference("rate").setOnPreferenceClickListener(new android.support.v7.preference.Preference.OnPreferenceClickListener() {
+            @Override
+            public boolean onPreferenceClick(android.support.v7.preference.Preference preference) {
+                return false;
+            }
+        });
+
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+    }
+
+    @Override
+    public void setPresenter(AboutContract.Presenter presenter) {
+
+    }
+
+    @Override
+    public void initViews(View view) {
+        
+    }
+
+    @Override
+    public void showRateError() {
+
+    }
+
+    @Override
+    public void showFeedbackError() {
+
+    }
+
+    @Override
+    public void showBrowserNotFoundError() {
+
+    }
+
+}
+```
+
+不知道你主要到没有，这里有一些代码和我们常见的有所不同。例如，`onCreatePreferences`方法，`addPreferencesFromResource`方法等。
+
+[AboutPresenter.java](https://github.com/marktony/PaperPlane/blob/master/app/src/main/java/com/marktony/zhihudaily/about/AboutPresenter.java)
+
+```java
+public class AboutPresenter implements AboutContract.Presenter {
+
+    public AboutPresenter(AppCompatActivity activity, AboutContract.View view) {
+        
+    }
+
+    @Override
+    public void start() {
+
+    }
+
+
+    @Override
+    public void rate() {
+        
+    }
+
+    @Override
+    public void openLicense() {
+
+    }
+
+   @Override
+    public void followOnGithub() {
+        
+    }
+
+    @Override
+    public void followOnZhihu() {
+
+    }
+
+    @Override
+    public void feedback() {
+        
+    }
+
+    @Override
+    public void donate() {
+        
+    }
+
+    @Override
+    public void showEasterEgg() {
+        
+    }
+
+}
+```
+
+具体的实现逻辑我没有给出，你可以在源代码中找到。需要注意的一些小细节，例如，在反馈操作中，我们是通过调用邮件App实现的。如下:
+
+```java
+@Override
+public void feedback() {
+    try{
+        Uri uri = Uri.parse(activity.getString(R.string.sendto));
+        Intent intent = new Intent(Intent.ACTION_SENDTO,uri);
+        intent.putExtra(Intent.EXTRA_SUBJECT, activity.getString(R.string.mail_topic));
+        intent.putExtra(Intent.EXTRA_TEXT,
+                activity.getString(R.string.device_model) + Build.MODEL + "\n"
+                        + activity.getString(R.string.sdk_version) + Build.VERSION.RELEASE + "\n"
+                        + activity.getString(R.string.version));
+        activity.startActivity(intent);
+    }catch (android.content.ActivityNotFoundException ex){
+        view.showFeedbackError();
+    }
+}
+```
+
+为毛要做try...catch的操作呢？难道用户的设备上会连邮件App都没有安装吗？当然会。有的设备上甚至连浏览器都没有安装，所以，try...catch还是很有必要的。
+
+需要提起的是，设置页面，我们需要对用户的偏好进行存储，然后在需要的地方获取这个值就好了，而PreferenceScreen本身就具有这样的功能，不再需要额外的SharedPreference去存储。在我的代码你可能会看到这样的情况，这是因为我并不是在项目的最初就引进了`PreferenceScreen`，当时就是直接用不同的控件搭配成的设置界面，用`SharedPreference`存储信息，后来引入了支持库之后，为了不破坏用户的体验(例如，某次版本升级直接导致之前的设置偏好全部失效)，坚持使用了这样一个‘多此一举’的方法。
+
+至此，今天的工作就完成的差不多了，好好休息一下，工作最多的两天已经过去了。冬天过去了，春天还会远吗？
