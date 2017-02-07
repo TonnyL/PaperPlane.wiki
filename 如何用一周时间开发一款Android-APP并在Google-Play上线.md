@@ -1,21 +1,3 @@
-本文章为[如何用一周时间开发一款Android APP并在Google Play上线的合集 - 上](http://www.jianshu.com/p/b08e3ef22bce)，如需查看其它文章，请点击下面的链接:
-
-[如何用一周时间开发一款Android APP并在Google Play上线的合集 - 下](http://www.jianshu.com/p/72a776d524ec)
-
-[如何用一周时间开发一款Android APP并在Google Play上线 - Day 1](http://www.jianshu.com/p/39effd12a7d8)
-
-[如何用一周时间开发一款Android APP并在Google Play上线 - Day 2](http://www.jianshu.com/p/1463e99b05c4)
-
-[如何用一周时间开发一款Android APP并在Google Play上线 - Day 3](http://www.jianshu.com/p/f442b6d3c56a)
-
-[如何用一周时间开发一款Android APP并在Google Play上线 - Day 4](http://www.jianshu.com/p/d50844dfba1c)
-
-[如何用一周时间开发一款Android APP并在Google Play上线 - Day 5]()
-
-[如何用一周时间开发一款Android APP并在Google Play上线 - Day 6]()
-
-[如何用一周时间开发一款Android APP并在Google Play上线 - Day 7]()
-
 目标：实现[纸飞机](https://github.com/marktony/PaperPlane)App - 采用MVP架构，集合了知乎日报、果壳精选和豆瓣一刻的综合性阅读客户端。效果图如下所示：
 
 ![PaperPlane](http://upload-images.jianshu.io/upload_images/2440049-75f9c938a87c3c46.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
