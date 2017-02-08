@@ -3381,7 +3381,7 @@ public class BookmarksPresenter implements BookmarksContract.Presenter {
 	+ 我的个人博客地址:https://marktony.github.io/
 
 - Q: 最后有什么想说的？
-- A: 如果文章对你有帮助的话，请给文章点一个赞，或者给项目一个Star，土豪请随意打赏，集齐30块钱我想要买本关于Git的书😂。(如果有大牛有实习机会的话，请推荐一下我呀)
+- A: 如果文章对你有帮助的话，请给文章点一个赞，或者给项目一个Star，土豪请随意打赏，集齐30块钱我想要买本关于Git的书😂。(如果有大牛有实习机会的话，请推荐一下我呀)(文笔不好，还请多包涵)
 
 感谢您的阅读~~~
 
